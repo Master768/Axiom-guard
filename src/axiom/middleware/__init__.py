@@ -3,6 +3,7 @@
 from axiom.middleware.adapters import create_http_server, guard_mcp_tool, guard_node, guard_result_to_dict
 from axiom.middleware.audit import JsonlAuditLogger
 from axiom.middleware.guard import AxiomGuard, GuardResult, axiom_guard
+from axiom.middleware.mcp_server import AxiomMcpServer
 from axiom.middleware.profiles import RISK_PROFILES, RiskProfile, load_profile
 from axiom.middleware.verifiers import (
     DeterministicValidator,
@@ -15,6 +16,7 @@ from axiom.middleware.wire import C3LiteEnvelope, from_c3_lite, to_c3_lite
 
 __all__ = [
     "AxiomGuard",
+    "AxiomMcpServer",
     "C3LiteEnvelope",
     "DeterministicValidator",
     "GuardResult",

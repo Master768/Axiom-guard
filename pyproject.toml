@@ -16,6 +16,7 @@ dependencies = [
 
 [project.scripts]
 axiom-guard = "axiom.middleware.adapters:main_cli"
+axiom-mcp = "axiom.middleware.mcp_server:main_mcp"
 
 [project.urls]
 Homepage = "https://github.com/Master768/Axiom"
