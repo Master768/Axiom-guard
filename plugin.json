@@ -1,0 +1,21 @@
+{
+  "name": "axiom-guard",
+  "displayName": "AXIOM Guard",
+  "version": "0.2.0",
+  "description": "Provenance-aware epistemic guard middleware for multi-agent workflows: audits handoffs, tracks upstream failures, detects distribution drift, and hard-stops on Escalate.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ravindran",
+    "url": "https://github.com/Master768"
+  },
+  "homepage": "https://github.com/Master768/Axiom-guard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Master768/Axiom-guard"
+  },
+  "suggestedPrompts": [
+    "Check AXIOM Guard status and active risk profile",
+    "Audit every stage of this multi-agent workflow with axiom_check and halt on Escalate",
+    "Run a Before vs After AXIOM Guard comparison on this task"
+  ]
+}

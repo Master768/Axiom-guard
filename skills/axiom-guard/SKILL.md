@@ -1,25 +1,22 @@
 ---
 name: axiom-guard
-description: >-
-  Automatically audit multi-step agent workflows, data-science pipelines, and
-  subagent handoffs using AXIOM Guard (`axiom_check` MCP tool). Trigger whenever
-  passing intermediate claims, metrics, code, or conclusions between stages or
-  before finalizing a multi-step goal.
+description: Automatically audit multi-step agent handoffs, subagent pipelines, and intermediate claims with AXIOM Guard (`axiom_check` MCP tool) and short-circuit on `Escalate`.
 ---
 
-# AXIOM Auto-Trigger Guard
+# AXIOM Guard — Hard-Stop Handoff Auditing
 
-Whenever the user gives a multi-step goal, data-science workflow, or task involving intermediate agent/tool handoffs:
+Use this skill on every multi-stage workflow or subagent handoff.
 
-1. **Audit every stage handoff** by calling the `axiom_check` MCP tool with:
-   - `claim`: concise summary or structured JSON of the stage's output
-   - `confidence`: estimated reliability in `[0.0, 1.0]`
-   - `agent_id`: stage or subagent name (e.g. `"ingest"`, `"clean"`, `"train"`, `"report"`)
-   - `upstream_claim_ids`: list of `claim_id`s from prior stages this step relies on
-   - `evidence`: supporting file paths, test outputs, or citations
-   - `context`: optional grounding context when verification is needed
-2. **Respect the decision**:
-   - `Accept` (`accepted: true`): proceed to the next stage, passing the returned `claim_id` in `upstream_claim_ids`.
-   - `Verify`: run a deterministic check (test, schema, assertion) or supply `context` and re-check.
-   - `Escalate` (`accepted: false`): **halt** downstream propagation and ask the user for clarification or confirmation.
-3. **Never silently ignore a failed claim**: if a stage fails outside `axiom_check`, call `axiom_mark_failed` with its `claim_id` so downstream stages automatically flag `inherited_uncertainty`.
+## Mandatory Rules
+
+1. **Audit every handoff:** Call `axiom_check` after each stage or subagent produces an output, supplying:
+   - `claim_id` (unique per stage, e.g., `pipeline:step_1`)
+   - `content` (concise stage summary)
+   - `confidence` (honest 0.0–1.0)
+   - `upstream_claim_ids` (prior stage `claim_id`s this step depends on)
+   - `uncertainty_source` (`missing_evidence` | `reasoning_uncertainty` | `inherited_uncertainty` | `requirement_ambiguity` | `unclassified`)
+2. **Short-circuit on `Escalate` (zero silent bypass):** If `final_action == "Escalate"` or `accepted == false`:
+   - Immediately call `axiom_mark_failed(claim_id=...)`.
+   - **Stop immediately** — do **not** call any downstream stage.
+   - Report `claim_id`, `p_wrong_final`, `uncertainty_source`, and what needs human clarification. Wait for the user's answer before resuming.
+3. **Never erase upstream uncertainty:** A confident downstream check must never clear an unresolved upstream failure.

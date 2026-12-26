@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="AXIOM Guard Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield with ~10% outer margin -->
+  <path d="M128 24 L212 56 V122 C212 176 176 212 128 232 C80 212 44 176 44 122 V56 Z"
+        fill="url(#bg)" stroke="url(#accent)" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Provenance graph nodes (A -> B -> Check) -->
+  <line x1="88" y1="146" x2="128" y2="92" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+  <line x1="168" y1="146" x2="128" y2="92" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+  <line x1="88" y1="146" x2="168" y2="146" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="128" cy="92" r="14" fill="#38BDF8"/>
+  <circle cx="88" cy="146" r="12" fill="#E2E8F0"/>
+  <circle cx="168" cy="146" r="12" fill="#10B981"/>
+  <!-- Checkmark inside shield top -->
+  <path d="M114 178 L124 188 L146 164" fill="none" stroke="#10B981" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

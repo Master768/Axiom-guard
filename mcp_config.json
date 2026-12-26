@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "axiom-guard-mcp": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Master768/Axiom-guard",
+        "axiom-mcp",
+        "--profile",
+        "balanced",
+        "--audit-log",
+        "logs/axiom_audit.jsonl"
+      ]
+    }
+  }
+}
