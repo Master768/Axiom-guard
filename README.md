@@ -32,7 +32,28 @@ Every agent-to-agent handoff passes through **5 stages**:
 
 ---
 
-## Universal MCP Setup (Zero Code Changes)
+## 1-Command Quickstart (First-Time Users)
+
+Open a terminal inside your project folder and paste **one command** — it installs `uv` (if missing), configures `.mcp.json`, adds `AGENTS.md` / `CLAUDE.md` rules, installs `.agents/skills/axiom-guard/SKILL.md`, and sets up the Antigravity plugin:
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/Master768/Axiom-guard/main/install.ps1 | iex
+```
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Master768/Axiom-guard/main/install.sh | sh
+```
+
+Or run `axiom-init` directly if you already have `uv`:
+```bash
+uvx --from git+https://github.com/Master768/Axiom-guard axiom-init --plugin
+```
+
+---
+
+## Universal MCP Setup (Manual)
 
 Connect **AXIOM Guard** to **Antigravity**, **Claude Code**, **Cursor**, or any MCP-compatible client in one config block:
 
