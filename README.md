@@ -6,7 +6,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP Ready](https://img.shields.io/badge/MCP-Stdio%20Server-10B981?logo=anthropic&logoColor=white)](#universal-mcp-setup-zero-code-changes)
-[![Tests](https://img.shields.io/badge/pytest-26%2F26%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-13%2F13%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
 [![Zero Extra Deps](https://img.shields.io/badge/MCP%20Server-Zero%20Extra%20Deps-6366F1)](#universal-mcp-setup-zero-code-changes)
 
 *Stop cascading hallucinations between agents. Audit every handoff with dependency tracking, C3-lite wire compression, runtime KS+PSI shift detection, and deterministic-first verification.*
@@ -153,11 +153,11 @@ Run the test suite:
 uv run pytest -v
 ```
 
-All **26 tests** pass across middleware, adapters, MCP stdio server, shift detection, and core risk-control modules.
+All **13 tests** pass across middleware, adapters, MCP stdio server, and shift detection.
 
 ---
 
 ## Author & Research
 
 **Ravindran** — Vellore Institute of Technology, Chennai, India (`ravindran2025@vitstudent.ac.in`)  
-Built on the AXIOM research framework ([`Master768/Axiom`](https://github.com/Master768/Axiom), [`paper/axiom_ieee.pdf`](paper/axiom_ieee.pdf)).
+Built on the AXIOM research framework ([`Master768/Axiom`](https://github.com/Master768/Axiom), [`paper/axiom_ieee.pdf`](https://github.com/Master768/Axiom/blob/main/paper/axiom_ieee.pdf)).
